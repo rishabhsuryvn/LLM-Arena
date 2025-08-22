@@ -75,7 +75,7 @@ interface ModelResponse {
   loading: boolean;
   error: string | null;
   responseTime?: number;
-  icon: any;
+  icon: React.ElementType;
   color: string;
 }
 
@@ -218,26 +218,12 @@ export default function Home() {
     }
   };
 
-  const copyAllResponses = () => {
-    const allResponses = responses
-      .filter((r) => r.response && !r.error)
-      .map((r) => `**${r.name} (${r.provider})**:\n${r.response}\n\n---\n`)
-      .join("\n");
-
-    if (allResponses) {
-      copyToClipboard(
-        `# Multi-LLM Comparison Results\n\n**Prompt**: ${prompt}\n\n${allResponses}`,
-        "all"
-      );
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         <div className="text-center mb-8">
           <h1 className="text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
-            Multi-LLM Arena
+            LLM Arena
           </h1>
           <p className="text-xl text-slate-600 max-w-2xl mx-auto">
             Compare responses from multiple AI models
